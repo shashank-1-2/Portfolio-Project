@@ -33,7 +33,7 @@ const Qualifications: React.FC = () => {
     },
     {
       title: 'Web Developer',
-      subtitle: 'Junior UX Designer',
+      subtitle: 'Full-Stack Developer',
       period: '2025 - present',
     },
   ];

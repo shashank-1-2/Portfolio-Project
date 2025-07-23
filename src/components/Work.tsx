@@ -20,7 +20,7 @@ const Work: React.FC = () => {
       created: '26 Jun 2025',
       technologies: 'React, Tailwind CSS, Node.js',
       role: 'Frontend Developer',
-      viewLink: 'www.razorpay-demo.com',
+      viewLink: 'whttps://shashank-1-2.github.io/Razorpay-ui-clone-/',
     },
     {
       id: 2,
@@ -32,7 +32,7 @@ const Work: React.FC = () => {
       created: '4 Jul 2025',
       technologies: 'React, Tailwind CSS, GSAP',
       role: 'Frontend',
-      viewLink: 'www.iphone15-clone.com',
+      viewLink: 'https://shashank-1-2.github.io/iPhone-15/',
     },
     {
       id: 3,
@@ -44,7 +44,7 @@ const Work: React.FC = () => {
       created: '14 Jul 2025',
       technologies: 'Figma, Photoshop, Illustrator',
       role: 'UI/UX Designer & Frontend Developer',
-      viewLink: 'www.hypercar-slider.com',
+      viewLink: 'https://shashank-1-2.github.io/Slider-Carousel-Animation/',
     },
     {
       id: 4,
@@ -80,7 +80,7 @@ const Work: React.FC = () => {
       created: '20 Jul 2025',
       technologies: 'React, TypeScript, Tailwind',
       role: 'Full Stack Developer',
-      viewLink: 'www.shashank-portfolio.com',
+      viewLink: 'https://shashank-1-2.github.io/Portfolio-Project/',
     },
   ];
 
