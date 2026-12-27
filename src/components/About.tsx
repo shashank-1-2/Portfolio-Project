@@ -60,7 +60,6 @@ const About: React.FC = () => {
                 Hi, I'm Shashank Kumar
               </h3>
               <p className="text-gray-400 text-lg leading-relaxed">
-<<<<<<< HEAD
                 With a strong academic background in Electronics and
                 Communication Engineering (ECE), I’ve built a solid foundation
                 in core subjects such as Digital Electronics, Signals & Systems,
@@ -76,9 +75,6 @@ const About: React.FC = () => {
                 performance across the stack. I'm driven by a passion for
                 learning, building, and collaborating on innovative tech
                 solutions that create real-world impact.
-=======
-                With a solid academic foundation in ECE, I’ve gained deep knowledge in core subjects like Digital Electronics, Signals & Systems, Microprocessors, and Communication Systems. Over time, my curiosity and passion for technology led me to explore the world of software development, where I now focus on building responsive and user-centric web applications. I specialize in web development, working with modern tools and frameworks to create clean, intuitive, and performance-optimized interfaces. My unique blend of hardware-level understanding and software skills enables me to approach problems from a broader, systems-level perspective. I’m always eager to learn, build, and collaborate on innovative tech solutions that make a real impact.
->>>>>>> d740bb0bf3361ee7adffc75cbcc8aa7da0832d57
               </p>
             </div>
 
