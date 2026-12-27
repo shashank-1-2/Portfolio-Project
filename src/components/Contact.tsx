@@ -1,53 +1,78 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, Github , Instagram } from 'lucide-react';
+import React, { useState } from "react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  MessageCircle,
+  Github,
+  Instagram,
+} from "lucide-react";
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    // Reset form
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setSending(true);
+    setStatus("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!response.ok) throw new Error("Request failed");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setStatus("Thanks! Your message has been sent.");
+    } catch {
+      setStatus("Could not send your message. Please email me instead.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const contactInfo = [
     {
       icon: Phone,
-      title: 'Call Me',
-      details: '+91 9572716927',
-      action: 'tel:+919572716927',
+      title: "Call Me",
+      details: "+91 9572716927",
+      action: "tel:+919572716927",
     },
     {
       icon: Mail,
-      title: 'Email',
-      details: 'shashank748844@gmail.com',
-      action: 'mailto:shashank748844@gmail.com',
+      title: "Email",
+      details: "shashank748844@gmail.com",
+      action: "mailto:shashank748844@gmail.com",
     },
     {
       icon: MapPin,
-      title: 'Location',
-      details: 'Ranchi, India',
-      action: '#',
+      title: "Location",
+      details: "Ranchi, India",
+      action: "#",
     },
     {
       icon: MessageCircle,
-      title: 'Messenger',
-      details: 'Shashank_1_2',
-      action: '#',
+      title: "Messenger",
+      details: "Shashank_1_2",
+      action: "#",
     },
   ];
 
@@ -58,7 +83,8 @@ const Contact: React.FC = () => {
           <p className="text-purple-700 text-lg mb-2">Get In Touch</p>
           <h2 className="text-5xl font-bold text-white">Contact Me</h2>
           <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Have a project in mind? Let's discuss how we can work together to bring your ideas to life.
+            Have a project in mind? Let's discuss how we can work together to
+            bring your ideas to life.
           </p>
         </div>
 
@@ -68,8 +94,9 @@ const Contact: React.FC = () => {
             <div>
               <h3 className="text-2xl font-bold text-white mb-6">Let's Talk</h3>
               <p className="text-gray-400 leading-relaxed mb-8">
-                I'm always open to discussing new opportunities and interesting projects. 
-                Whether you have a question or just want to say hi, feel free to reach out!
+                I'm always open to discussing new opportunities and interesting
+                projects. Whether you have a question or just want to say hi,
+                feel free to reach out!
               </p>
             </div>
 
@@ -99,19 +126,25 @@ const Contact: React.FC = () => {
                   href="https://www.instagram.com/_shashank_1_2/?igsh=eDNxejRpeGVnMGph#"
                   className="w-12 h-12 bg-neutral-900 rounded-lg flex items-center justify-center hover:bg-purple-900 transition-colors duration-300 group"
                 >
-                  <span className="text-gray-400 group-hover:text-white"><Instagram size={20} /></span>
+                  <span className="text-gray-400 group-hover:text-white">
+                    <Instagram size={20} />
+                  </span>
                 </a>
                 <a
                   href="https://www.linkedin.com/in/shashank-12-"
                   className="w-12 h-12 bg-neutral-900 rounded-lg flex items-center justify-center hover:bg-purple-900 transition-colors duration-300 group"
                 >
-                  <span className="text-gray-400 group-hover:text-white">in</span>
+                  <span className="text-gray-400 group-hover:text-white">
+                    in
+                  </span>
                 </a>
                 <a
                   href="https://github.com/shashank-1-2"
                   className="w-12 h-12 bg-neutral-900 rounded-lg flex items-center justify-center hover:bg-purple-900 transition-colors duration-300 group"
                 >
-                  <span className="text-gray-400 group-hover:text-white"><Github size={20} /></span>
+                  <span className="text-gray-400 group-hover:text-white">
+                    <Github size={20} />
+                  </span>
                 </a>
               </div>
             </div>
@@ -120,11 +153,14 @@ const Contact: React.FC = () => {
           {/* Contact Form */}
           <div className="bg-neutral-900 p-8 rounded-lg">
             <h3 className="text-2xl font-bold text-white mb-6">Send Message</h3>
-            
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-white font-medium mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-white font-medium mb-2"
+                  >
                     Your Name
                   </label>
                   <input
@@ -138,9 +174,12 @@ const Contact: React.FC = () => {
                     placeholder="Enter your name"
                   />
                 </div>
-                
+
                 <div>
-                  <label htmlFor="email" className="block text-white font-medium mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-white font-medium mb-2"
+                  >
                     Your Email
                   </label>
                   <input
@@ -157,7 +196,10 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-white font-medium mb-2">
+                <label
+                  htmlFor="subject"
+                  className="block text-white font-medium mb-2"
+                >
                   Subject
                 </label>
                 <input
@@ -173,7 +215,10 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-white font-medium mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-white font-medium mb-2"
+                >
                   Message
                 </label>
                 <textarea
@@ -190,11 +235,15 @@ const Contact: React.FC = () => {
 
               <button
                 type="submit"
+                disabled={sending}
                 className="w-full bg-purple-700 hover:bg-purple-900 text-white py-3 px-6 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center space-x-2"
               >
                 <span>Send Message</span>
                 <Send size={18} />
               </button>
+              <p role="status" className="text-gray-300">
+                {status}
+              </p>
             </form>
           </div>
         </div>

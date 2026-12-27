@@ -1,128 +1,75 @@
-import React, { useState } from 'react';
-import { Code, Palette, Server, ChevronDown, ChevronRight } from 'lucide-react';
+import React, { useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+
+const groups: Record<string, string> = {
+  "Programming Languages":
+    "Java, C/C++, Python, SQL, JavaScript, TypeScript, VHDL, SystemVerilog",
+  "Java & Backend":
+    "Core Java, Spring Framework, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, JDBC, Servlets/JSP, Spring Security, JWT, OAuth2, REST APIs, Microservices, Apache Kafka, JUnit, Log4j, FastAPI, Flask, PyTest",
+  "Web Development":
+    "React.js, Next.js, Node.js, Express.js, Tailwind CSS, Vite, Socket.io, WebRTC",
+  "AI, NLP & LLMs":
+    "RAG Pipelines, Small Language Models, Prompt Engineering, NeMo Guardrails, Llama Guard, Ragas, TruLens, LangChain, LlamaIndex, Hugging Face Transformers",
+  "Data & ML":
+    "NumPy, Pandas, Scikit-learn, XGBoost, SHAP, Feature Engineering, ETL Data Pipelines, Document Parsing, Vector Embeddings, ChromaDB, FAISS, PostgreSQL (pgvector), Power BI",
+  "FPGA & Embedded Systems":
+    "Intel Quartus Prime, Quartus II, Platform Designer (QSys), AMD Vivado, Vitis, ModelSim, SignalTap, ARM Cortex, Nios II, Embedded Linux, Yocto Project, I2C, SPI, UART",
+  "Electronics & EDA":
+    "Cadence Virtuoso, NI Multisim, MATLAB, Simulink, Analog Circuit Design, Op-Amps, MOSFET/BJT Amplifiers, Signal Processing",
+  "DevOps & Tools":
+    "Git, GitHub, Maven, Gradle, Docker, AWS, Jenkins CI/CD, Ansible, Terraform, Linux/Bash, VS Code, Eclipse, IntelliJ IDEA, Postman, Jupyter Notebook",
+  "Core Computer Science":
+    "DSA, OOP, Operating Systems, DBMS, Computer Networks, System Design",
+};
 
 const Skills: React.FC = () => {
-  const [expandedRole, setExpandedRole] = useState<string>('frontend');
-
-  const skillsData = {
-    frontend: [
-      { name: 'HTML', percentage: 90 },
-      { name: 'CSS', percentage: 80 },
-      { name: 'JavaScript', percentage: 60 },
-      { name: 'React', percentage: 85 },
-    ],
-    design: [
-      { name: 'Figma', percentage: 90 },
-      { name: 'Sketch', percentage: 80 },
-      { name: 'PhotoShop', percentage: 70 },
-    ],
-    backend: [
-      { name: 'PHP', percentage: 80 },
-      { name: 'Python', percentage: 80 },
-      { name: 'MySQL', percentage: 70 },
-      { name: 'Firebase', percentage: 75 },
-    ],
-  };
-
-  const roles = [
-    {
-      id: 'frontend',
-      icon: Code,
-      title: 'Frontend Developer',
-      subtitle: 'More than 2 years',
-    },
-    {
-      id: 'design',
-      icon: Palette,
-      title: 'UI / UX Design',
-      subtitle: 'More than 2 years',
-    },
-    {
-      id: 'backend',
-      icon: Server,
-      title: 'Backend Developer',
-      subtitle: 'More than 2 years',
-    },
-  ];
-
-  const ProgressBar = ({ skill }: { skill: { name: string; percentage: number } }) => (
-    <div className="mb-6">
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-white font-medium">{skill.name}</span>
-        <span className="text-gray-400">{skill.percentage}%</span>
-      </div>
-      <div className="w-full bg-gray-700 rounded-full h-2">
-        <div 
-          className="bg-purple-700 h-2 rounded-full transition-all duration-1000 ease-out"
-          style={{ width: `${skill.percentage}%` }}
-        ></div>
-      </div>
-    </div>
-  );
+  const [selected, setSelected] = useState("Programming Languages");
 
   return (
-    <section id="skills" className="min-h-screen flex items-center px-8 lg:ml-16 py-20">
+    <section
+      id="skills"
+      className="min-h-screen flex items-center px-8 lg:ml-16 py-20"
+    >
       <div className="max-w-7xl mx-auto w-full">
         <div className="text-center mb-16">
           <p className="text-purple-700 text-lg mb-2">My Abilities</p>
-          <h2 className="text-5xl font-bold text-white">My Experience</h2>
+          <h2 className="text-5xl font-bold text-white">My Skills</h2>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Skill Categories */}
-          <div className="space-y-6">
-            {roles.map((role) => (
-              <div
-                key={role.id}
-                className={`p-6 rounded-lg cursor-pointer transition-all duration-300 ${
-                  expandedRole === role.id 
-                    ? 'bg-black border-l-4 border-purple-800' 
-                    : 'bg-black hover:bg-neutral-900'
+          <div className="space-y-2">
+            {Object.keys(groups).map((name) => (
+              <button
+                key={name}
+                onClick={() => setSelected(name)}
+                className={`w-full flex items-center justify-between text-left p-4 rounded-lg transition-all duration-300 ${
+                  selected === name
+                    ? "bg-black border-l-4 border-purple-800"
+                    : "hover:bg-neutral-900"
                 }`}
-                onClick={() => setExpandedRole(expandedRole === role.id ? '' : role.id)}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
-                    <div className="p-3 bg-ppurple-700 rounded-lg">
-                      <role.icon className="text-white" size={24} />
-                    </div>
-                    <div>
-                      <h3 className="text-white font-bold text-lg">{role.title}</h3>
-                      <p className="text-gray-400">{role.subtitle}</p>
-                    </div>
-                  </div>
-                  {expandedRole === role.id ? (
-                    <ChevronDown className="text-purple-700" size={20} />
-                  ) : (
-                    <ChevronRight className="text-gray-400" size={20} />
-                  )}
-                </div>
-              </div>
+                <span className="text-white font-bold text-lg">{name}</span>
+                {selected === name ? (
+                  <ChevronDown className="text-purple-700" size={20} />
+                ) : (
+                  <ChevronRight className="text-gray-400" size={20} />
+                )}
+              </button>
             ))}
           </div>
 
-          {/* Skills Progress - Shows based on selected category */}
           <div className="bg-black p-8 rounded-lg">
-            <h3 className="text-white text-xl font-bold mb-8">
-              {expandedRole === 'frontend' && 'Frontend Skills'}
-              {expandedRole === 'design' && 'Design Skills'}
-              {expandedRole === 'backend' && 'Backend Skills'}
-              {!expandedRole && 'Select a category to view skills'}
-            </h3>
-            
-            {expandedRole && skillsData[expandedRole as keyof typeof skillsData] && (
-              <div className="space-y-6">
-                {skillsData[expandedRole as keyof typeof skillsData].map((skill, index) => (
-                  <ProgressBar key={index} skill={skill} />
-                ))}
-              </div>
-            )}
-            
-            {!expandedRole && (
-              <div className="text-center py-12">
-                <p className="text-gray-400">Click on a skill category to view detailed skills and progress</p>
-              </div>
-            )}
+            <h3 className="text-white text-xl font-bold mb-8">{selected}</h3>
+            <ul className="flex flex-wrap gap-3">
+              {groups[selected].split(", ").map((skill) => (
+                <li
+                  key={skill}
+                  className="px-4 py-2 rounded-lg bg-neutral-900 border border-purple-800 text-gray-200"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
